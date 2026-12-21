@@ -72,7 +72,7 @@ public class ArduinoCommunicator : MonoBehaviour
             return;
         }
 
-        foreach (string portName in SerialPort.GetPortNames())
+        foreach (string portName in SerialPort.GetPortNames().Except(BluetoothPorts.GetNames())) // on check pas ceux bluetooth pour pas freeze au cas où
         {
             try
             {

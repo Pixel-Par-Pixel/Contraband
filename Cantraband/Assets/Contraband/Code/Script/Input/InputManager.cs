@@ -55,6 +55,12 @@ public class InputManager : MonoBehaviour
         OnReadCard?.Invoke(cardId);
     }
 
+    public void RequestVestState(bool opened)
+    {
+        StopOpenVestCoroutine();
+        _openVestCoroutine = StartCoroutine(SetVestState(opened));
+    }
+
     private IEnumerator SetVestState(bool state)
     {
         Debug.Log("Input Vest State is: " + state.ToString());

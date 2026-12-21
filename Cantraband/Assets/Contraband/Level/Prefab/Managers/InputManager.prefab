@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1887346407659254258}
   - component: {fileID: 3175002429555411518}
   - component: {fileID: 693282510328648002}
+  - component: {fileID: 7302184659921037745}
   m_Layer: 0
   m_Name: InputManager
   m_TagString: Untagged
@@ -62,3 +63,19 @@ MonoBehaviour:
   DebugMode: 1
   DebugLED: 0
   baudRate: 9600
+--- !u!114 &7302184659921037745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5481037512443978318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b39d96fe00a4f4aa4d5c79f118782ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoatSensor
+  _settings: {fileID: 11400000, guid: 5bde0110a91f4dfdb50baf9640ad112c, type: 2}
+  _isConnected: 0
+  _lightValue: 0
+  _isOpened: 0
