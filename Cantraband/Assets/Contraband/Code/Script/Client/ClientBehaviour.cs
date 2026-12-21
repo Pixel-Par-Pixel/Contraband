@@ -92,12 +92,13 @@ public class ClientBehaviour : MonoBehaviour
         //    slowRevealImage.CallForReveal?.Invoke(currentPatientPatience, _hintRevealType);
         //}
     }
-    private async void waitforSecondImage(SlowRevealImage slowRevealImage, int patientPatience)
+
+    /*private async void waitforSecondImage(SlowRevealImage slowRevealImage, int patientPatience)
     {
         int secondsToWait = Mathf.RoundToInt(patientPatience * _secondHintPatienceRatio);
         await Task.Delay(secondsToWait * 1000);
         slowRevealImage.CallForReveal?.Invoke(patientPatience * (1 - _secondHintPatienceRatio), _hintRevealType);
-    }
+    }*/
 
     private void LaunchGiveCardAnim(LevelManager.GameReturnedType type)
     {

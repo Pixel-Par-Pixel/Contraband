@@ -13,6 +13,7 @@ public class SlowRevealImage : MonoBehaviour
     [SerializeField] RevealType _revealType;
     [Min(1.0f)]
     [SerializeField] public float baseDurationReveal;
+    [SerializeField] public float _fullRevealPercent;
     public bool revealOnAwake = false;
     [SerializeField] private AnimationCurve fadeCurve = AnimationCurve.Linear(0, 0, 1, 1);
 
@@ -58,6 +59,8 @@ public class SlowRevealImage : MonoBehaviour
         if (inDuration == -1)
             inDuration = baseDurationReveal;
 
+        inDuration *= _fullRevealPercent;
+
         StopAllCoroutines(); // Stop any existing fade
 
         switch (inRevealType)
@@ -79,7 +82,7 @@ public class SlowRevealImage : MonoBehaviour
     {
         float elapsed = 0.0f;
 
-        while (elapsed < inDuration)
+        while (true)
         {
             elapsed += Time.deltaTime;
             float alpha = Mathf.Clamp01(elapsed / inDuration);
