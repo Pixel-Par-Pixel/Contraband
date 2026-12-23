@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d3d594fada2469d96a02dd50065ee9c, type: 3}
   m_Name: CoatSensorSettings
   m_EditorClassIdentifier: Assembly-CSharp::CoatSensorSettings
-  _closedThreshold: 700
-  _openedThreshold: 550
+  _closedThreshold: 800
+  _openedThreshold: 650
