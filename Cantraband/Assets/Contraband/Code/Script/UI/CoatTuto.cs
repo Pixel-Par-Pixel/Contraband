@@ -38,7 +38,8 @@ public class CoatTuto : MonoBehaviour
 
     private void Update()
     {
-        if (_parentLedsTransf.transform.childCount == 0) 
+        //ça m'evite de me taper 50000 nullref juste parce que j'ai pas les leds
+        if (_parentLedsTransf == null || _parentLedsTransf.childCount == 0)
             return;
         if (_indexLed != _parentLedsTransf.transform.childCount)
         {

@@ -87,7 +87,8 @@ public class ArduinoCommunicator : MonoBehaviour
                 inputStream.WriteLine("CTRL_BAND_67");
                 Debug.Log("[ArduinoCommunicator] Try handshake..  " + inputStream.PortName);
                 string response = inputStream.ReadLine();
-                if (response.Contains("ARDUINO_READY"))
+                // le handshake fonctionne que a l'allumage de la carte
+                if (response.Contains("ARDUINO_READY") || string.IsNullOrWhiteSpace(response))
                 {
                     Debug.Log("[ArduinoCommunicator] Handshake validated, communication started with " + inputStream.PortName);
                     isActive = true;
