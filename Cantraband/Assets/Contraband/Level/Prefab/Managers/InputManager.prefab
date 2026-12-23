@@ -47,7 +47,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputManager
   _defaultVestOpened: 0
-  _openVestDelay: 0.3
 --- !u!114 &693282510328648002
 MonoBehaviour:
   m_ObjectHideFlags: 0

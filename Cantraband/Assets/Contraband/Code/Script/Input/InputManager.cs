@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -11,10 +10,6 @@ public class InputManager : MonoBehaviour
     public static InputManager Instance;
 
     [SerializeField] bool _defaultVestOpened;
-    [Space]
-    [SerializeField] private float _openVestDelay = .2f;
-
-    private Coroutine _openVestCoroutine;
 
     public Action<string> OnReadCard;
     public Action<bool> OnVestChanged;
@@ -38,11 +33,6 @@ public class InputManager : MonoBehaviour
         SendFirstOnVestChanged();
     }
 
-    private void OnDisable()
-    {
-        StopOpenVestCoroutine();
-    }
-
     private async void SendFirstOnVestChanged()
     {
         await Task.Delay(10);
@@ -57,30 +47,11 @@ public class InputManager : MonoBehaviour
 
     public void RequestVestState(bool opened)
     {
-        StopOpenVestCoroutine();
-        _openVestCoroutine = StartCoroutine(SetVestState(opened));
+        Debug.Log("Input Vest State is: " + opened.ToString());
+
+        IsVestOpened = opened;
+        OnVestChanged?.Invoke(opened);
     }
-
-    private IEnumerator SetVestState(bool state)
-    {
-        Debug.Log("Input Vest State is: " + state.ToString());
-
-        //Si fermé -> alors maintient
-        if(!state)
-        {
-            IsVestOpened = false;
-            OnVestChanged?.Invoke(false);
-            yield break;
-        }
-
-        //Sinon, delai puis ouvre
-        //Vu que c'est une coroutine, elle s'arrêtera si le joueur la referme
-        yield return new WaitForSeconds(_openVestDelay);
-
-        IsVestOpened = true;
-        OnVestChanged?.Invoke(true);
-    }
-
 
     private void Update()
     {
@@ -96,12 +67,10 @@ public class InputManager : MonoBehaviour
             var buttons = Joystick.current.allControls.OfType<ButtonControl>().ToArray();
             if (buttons.Length > 0 && buttons[0].wasPressedThisFrame)
             {
-                StopOpenVestCoroutine();
-                _openVestCoroutine = StartCoroutine(SetVestState(false));
+                RequestVestState(false);
             } else if (buttons.Length > 0 && buttons[0].wasReleasedThisFrame)
             {
-                StopOpenVestCoroutine();
-                _openVestCoroutine = StartCoroutine(SetVestState(true));
+                RequestVestState(true);
             }
 
         }
@@ -109,13 +78,11 @@ public class InputManager : MonoBehaviour
         {
             if (Keyboard.current[Key.O].wasPressedThisFrame)
             {
-                StopOpenVestCoroutine();
-                _openVestCoroutine = StartCoroutine(SetVestState(false));
+                RequestVestState(false);
             }
             else if (Keyboard.current[Key.O].wasReleasedThisFrame)
             {
-                StopOpenVestCoroutine();
-                _openVestCoroutine = StartCoroutine(SetVestState(true));
+                RequestVestState(true);
             }
 
             if (Keyboard.current[Key.Digit1].wasPressedThisFrame)
@@ -134,15 +101,6 @@ public class InputManager : MonoBehaviour
             {
                 ReceiveNFCReader("Test4");
             }
-        }
-    }
-
-    private void StopOpenVestCoroutine()
-    {
-        if (_openVestCoroutine != null)
-        {
-            StopCoroutine(_openVestCoroutine);
-            _openVestCoroutine = null;
         }
     }
 }
